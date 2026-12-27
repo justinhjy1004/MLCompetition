@@ -168,19 +168,6 @@ def indoor_rate_map(df, x, y, bins=16, min_count=15):
     return _finish(grid)
 
 
-def by_operator(df, features):
-    """Median and interquartile range per operator and class."""
-    grid = _grid(_long(df, features, ["MNC", cfg.TARGET]), 2.9, 2, 2,
-                 col="feature", col_wrap=2, col_order=features, sharex=False)
-    grid.map_dataframe(
-        sns.pointplot, x="value", y="MNC", order=sorted(df["MNC"].unique()),
-        hue=cfg.TARGET, hue_order=cfg.CLASSES, palette=CLASS_COLORS, dodge=0.3,
-        estimator="median", errorbar=("pi", 50), linestyle="none", **POINTS)
-    for col, ax in grid.axes_dict.items():
-        ax.set(title="", xlabel=cfg.LABELS[col], ylabel="")
-    return _finish(grid, legend=True)
-
-
 def indoor_rate_by_decile(df, features):
     """Indoor share within ten equally sized groups of each feature."""
     d = _long(df, features, [cfg.TARGET])
