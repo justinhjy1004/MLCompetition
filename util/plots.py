@@ -111,7 +111,7 @@ def indoor_rate_table(df, col, order=None):
 
 
 def indoor_rates(df, features, orders=None):
-    """Indoor share with 95% intervals; the vertical line is the overall share."""
+    """Bars of the indoor share with 95% intervals; the vertical line is the overall share."""
     orders = orders or {}
     indoor = 100 * (df[cfg.TARGET] == "indoor")
     tables = {c: indoor_rate_table(df, c, orders.get(c)) for c in features}
@@ -121,8 +121,9 @@ def indoor_rates(df, features, orders=None):
     for col, ax in grid.axes_dict.items():
         names = {v: f"{v:.0f} (n={n:,})" if isinstance(v, float) else f"{v} (n={n:,})"
                  for v, n in tables[col]["n"].items()}
-        sns.pointplot(x=indoor, y=df[col].map(names), order=list(names.values()),
-                      errorbar=_wilson, color=BLUE, linestyle="none", ax=ax, **POINTS)
+        sns.barplot(x=indoor, y=df[col].map(names), order=list(names.values()),
+                    errorbar=_wilson, color=BLUE, saturation=1, width=0.6,
+                    err_kws={"color": INK, "linewidth": 1}, ax=ax)
         ax.set_ylabel("")
     grid.refline(x=indoor.mean(), color=MUTED, linestyle="-", linewidth=0.8)
     for col, ax in grid.axes_dict.items():

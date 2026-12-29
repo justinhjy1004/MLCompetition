@@ -14,6 +14,7 @@ ID = "ID"
 TARGET = "scenario"
 CLASSES = ["indoor", "outdoor"]
 
+## Feature Groups
 SIGNAL = ["LTE_PCell_RSRP", "LTE_PCell_RSRQ", "LTE_PCell_RSSI", "LTE_PCell_SINR"]
 LINK = [
     "LTE_PCell_CQI",
@@ -30,6 +31,7 @@ RADIO = NUMERIC + ["LTE_PCell_Modulation"]
 
 MODULATION_ORDER = ["QPSK", "16QAM", "64QAM", "256QAM"]
 
+## Rename Labels
 LABELS = {
     "LTE_PCell_RSRP": "RSRP (dBm)",
     "LTE_PCell_RSRQ": "RSRQ (dB)",
