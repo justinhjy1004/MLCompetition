@@ -17,11 +17,13 @@ def encode_target(df):
 
 
 def scores(y_true, y_pred):
-    """Precision, recall and F1 for each class, plus macro F1 and accuracy."""
+    """Precision, recall and F1 for each class and macro-averaged, plus accuracy."""
     p, r, f, _ = precision_recall_fscore_support(
         y_true, y_pred, labels=[1, 0], average=None, zero_division=0)
     return {
-        "f1_macro": f.mean(), "f1_indoor": f[0], "f1_outdoor": f[1],
+        "f1": f.mean(), "precision": p.mean(), "recall": r.mean(),  # average of both classes
+        "f1_macro": f.mean(),  # same as "f1"; name used in notebook 03
+        "f1_indoor": f[0], "f1_outdoor": f[1],
         "precision_indoor": p[0], "recall_indoor": r[0],
         "precision_outdoor": p[1], "recall_outdoor": r[1],
         "accuracy": accuracy_score(y_true, y_pred),
